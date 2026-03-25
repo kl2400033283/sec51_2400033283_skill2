@@ -17,12 +17,12 @@ public class App {
         Product p5 = new Product("Pen", "Stationery", 5, 100);
         Product p6 = new Product("Notebook", "Stationery", 20, 50);
 
-        session.save(p1);
-        session.save(p2);
-        session.save(p3);
-        session.save(p4);
-        session.save(p5);
-        session.save(p6);
+        session.persist(p1);
+        session.persist(p2);
+        session.persist(p3);
+        session.persist(p4);
+        session.persist(p5);
+        session.persist(p6);
 
         tx.commit();
 
@@ -44,8 +44,15 @@ public class App {
         Double minPrice = session.createQuery("SELECT MIN(price) FROM Product", Double.class).getSingleResult();
         Double maxPrice = session.createQuery("SELECT MAX(price) FROM Product", Double.class).getSingleResult();
 
-        List<Object[]> countByDescription = session.createQuery("SELECT description, COUNT(*) FROM Product GROUP BY description").list();
-        List<Product> productsInRange = session.createQuery("FROM Product WHERE price BETWEEN 100 AND 1000", Product.class).list();
+        List<Object[]> countByDescription = session.createQuery(
+        	    "SELECT description, COUNT(p) FROM Product p GROUP BY description",
+        	    Object[].class
+        	).getResultList();
+
+        	List<Product> productsInRange = session.createQuery(
+        	    "FROM Product WHERE price BETWEEN 100 AND 1000",
+        	    Product.class
+        	).getResultList();
 
         List<Product> startWithP = session.createQuery("FROM Product WHERE name LIKE 'P%'", Product.class).list();
         List<Product> endWithE = session.createQuery("FROM Product WHERE name LIKE '%e'", Product.class).list();
